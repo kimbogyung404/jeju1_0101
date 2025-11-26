@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>제주의 사투리</title>
+
+<style>
+  @font-face {
+    font-family: 'GowoonDodum';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/GowunDodum-Regular.woff')
+         format('woff');
+    font-weight: normal;
+    font-display: swap;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'GowoonDodum', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  /* ===========================
+      인트로 화면
+  ============================ */
+  #intro-screen {
+    position: fixed;
+    inset: 0;
+    background: url("Flow1.png") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+    z-index: 10;
+  }
+
+  .intro-wrap {
+    text-align: center;
+    transform: translateY(20px);
+  }
+
+  .title-img {
+    display: block;
+    margin: 0 auto -20px auto;
+    transform: scale(0.4);
+  }
+
+  .subtitle {
+    font-size: 32px;
+    color: #0F3253;
+    margin-bottom: 120px;
+  }
+
+  .start-btn {
+    font-family: 'GowoonDodum';
+    font-size: 24px;
+    color: white;
+    padding: 14px 56px;
+    border: none;
+    border-radius: 100px;
+    background: rgba(15,50,83,0.85);
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .start-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(15,50,83,1);
+  }
+
+  /* 테두리형 버튼 (되돌아가기 등) */
+  .btn-outline {
+    font-family: 'GowoonDodum';
+    font-size: 24px;
+    padding: 14px 56px;
+    border-radius: 100px;
+    border: 3px solid #0F3253;
+    background: #FFFFFF;
+    color: #0F3253;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-outline:hover {
+    transform: translateY(-2px);
+    background: #0F3253;
+    color: #FFFFFF;
+  }
+
+  /* ===========================
+        메인 화면
+  ============================ */
+  #main-screen {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+    min-height: 100vh;
+    padding-top: 60px;
+    padding-bottom: 200px;
+    text-align: center;
+
+    background: linear-gradient(
+      180deg,
+      #80C0C0 0%,
+      #C6D6D1 15%,
+      #29ADB7 35%,
+      #258BA9 55%,
+      #0F719E 75%,
+      #205C94 100%
+    );
+  }
+
+  .main-title {
+    font-size: 46px;
+    color: #0F3253;
+    margin-bottom: 20px;
+  }
+
+  .nav-bar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .nav-item {
+    font-size: 22px;
+    padding: 14px 20px;
+    border-radius: 40px;
+    border: 3px solid #0F3253;
+    background: #FFFFFF;
+    color: #0F3253;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .nav-item:hover {
+    background: #0F3253;
+    color: #FFFFFF;
+  }
+
+  .nav-item.active {
+    background: #0F3253;
+    color: #FFFFFF;
+  }
+
+  .content-section {
+    margin-top: 120px;
+  }
+
+  .content-section > img {
+    display: block;
+    margin: 0 auto 60px auto;
+    width: 50%;
+    height: auto;
+  }
+
+  /* Intro + Language Overlay */
+  .intro-img-wrap {
+    position: relative;
+    width: 50%;
+    margin: 0 auto 60px auto;
+  }
+
+  .intro-img {
+    width: 100%;
+    display: block;
+    border-radius: 24px;
+  }
+
+  .language-img {
+    position: absolute;
+    top: 220px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: auto;
+    cursor: pointer;
+    transition:
+      transform 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  .language-img.hovering {
+    transform: translateX(-50%) scale(1.06);
+    opacity: 0.65;
+  }
+
+  .bubble-wrap {
+    position: relative;
+    width: 60%;
+    max-width: 900px;
+    margin: 0 auto 120px auto;
+  }
+
+  .bubble-img {
+    width: 20%;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .bubble-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+    text-align: center;
+    width: 80%;
+    line-height: 1.5;
+  }
+
+  .effort-text {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 60px;
+  }
+
+  .effort-column img {
+    width: 50%;
+    display: block;
+    margin: 0 auto 16px auto;
+  }
+
+  .experience-section {
+    margin: 140px auto;
+    text-align: center;
+    color: white;
+    max-width: 900px;
+  }
+
+  .exp-text {
+    font-size: 24px;
+    line-height: 1.6;
+    margin-bottom: 50px;
+  }
+
+  .exp-subtext {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+
+  .exp-btn {
+    font-family: 'GowoonDodum';
+    font-size: 22px;
+    color: white;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 40px;
+    background: rgba(15,50,83,0.85);
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .exp-btn:hover {
+    background: rgba(15,50,83,1);
+    transform: translateY(-2px);
+  }
+
+  /* Fade-in scroll */
+  .fade-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 0.8s ease-out,
+      transform 0.8s ease-out;
+  }
+
+  .fade-section.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===========================
+        제주어 경험하기 (Flow2)
+  ============================ */
+  #experience-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: url("Flow2.png") center/cover no-repeat;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  #experience-screen .experience-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 80px;
+    text-align: center;
+    color: #0F3253;
+  }
+
+  .exp2-title {
+    font-size: 36px;
+    line-height: 1.5;
+    margin-bottom: 80px;
+  }
+
+  .circle-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+  }
+
+  .circle-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .exp-circle {
+    width: 320px;
+    height: auto;
+    margin-bottom: 16px;
+    cursor: pointer;
+    will-change: transform;
+  }
+
+  .circle-desc {
+    font-size: 20px;
+    color: #0F3253;
+    opacity: 0.95;
+    max-width: 260px;
+    text-align: center;
+    line-height: 1.4;
+
+    /* 부연설명 박스 */
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.7);
+    box-sizing: border-box;
+  }
+
+  @keyframes floatUpDown {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+
+  .circle-box:hover .exp-circle {
+    animation: floatUpDown 0.8s ease-in-out infinite;
+  }
+
+  /* ===========================
+        제주어 뜻 퀴즈 안내 페이지
+  ============================ */
+  #quiz-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    background: linear-gradient(
+      180deg,
+      #80C0C0 0%,
+      #C6D6D1 20%,
+      #55A9B5 55%,
+      #2B7C92 100%
+    );
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #quiz-screen .quiz-inner {
+    max-width: 1100px;
+    margin: 80px auto 120px auto;
+    padding: 0 20px;
+    text-align: center;
+    color: #0F3253;
+  }
+
+  .quiz-title {
+    font-size: 46px;
+    margin-bottom: 12px;
+  }
+
+  .quiz-subtitle {
+    font-size: 34px;
+    margin-bottom: 60px;
+  }
+
+  .quiz-box-img {
+    width: 80%;
+    max-width: 960px;
+    display: block;
+    margin: 0 auto 40px auto;
+    border-radius: 24px;
+  }
+
+  .quiz-back-wrap {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  /* ===========================
+        제주어 뜻 퀴즈 실제 플레이 페이지
+  ============================ */
+  #quiz-play-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 26;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    background:
+      url("bubble.png") no-repeat center center,
+      linear-gradient(
+        180deg,
+        #80C0C0 0%,
+        #C6D6D1 20%,
+        #55A9B5 55%,
+        #2B7C92 100%
+      );
+    background-size:
+      480px auto,
+      auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #quiz-play-screen .play-inner {
+    max-width: 1100px;
+    margin: 60px auto 120px auto;
+    padding: 0 32px 80px;
+    color: #0F3253;
+  }
+
+  /* 상단 상태바 */
+  .status-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 18px;
+    margin-bottom: 120px;
+    padding-right: 40px;
+  }
+
+  .status-pill {
+    padding: 10px 28px;
+    border-radius: 999px;
+    background: rgba(15,50,83,0.6);
+    color: #FFFFFF;
+    font-size: 18px;
+  }
+
+  /* 중앙 단어 영역 */
+  .word-area {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .jeju-word {
+    font-size: 64px;
+    margin-bottom: 20px;
+  }
+
+  .result-img {
+    height: 120px;
+    width: auto;
+  }
+
+  .correct-answer-text {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+
+  .hint-btn {
+    font-family: 'GowoonDodum';
+    font-size: 18px;
+    padding: 10px 28px;
+    border-radius: 999px;
+    border: 2px solid #0F3253;
+    background: transparent;
+    color: #0F3253;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .hint-btn:hover {
+    background: #0F3253;
+    color: #FFFFFF;
+  }
+
+  /* 인풋 박스 영역 */
+  .answer-area {
+    display: flex;
+    justify-content: center;
+  }
+
+  .answer-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 720px;
+    background: #FFFFFF;
+    border-radius: 999px;
+    padding: 10px 10px 10px 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  }
+
+  .answer-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 20px;
+    font-family: 'GowoonDodum';
+    color: #555555;
+  }
+
+  .answer-input::placeholder {
+    color: #bbbbbb;
+  }
+
+  .answer-input[readonly] {
+    cursor: default;
+  }
+
+  .answer-submit {
+    font-family: 'GowoonDodum';
+    font-size: 18px;
+    padding: 10px 32px;
+    border-radius: 999px;
+    border: none;
+    background: #1C496F;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .answer-submit:hover {
+    background: #163958;
+  }
+
+  /* 힌트 모달 */
+  #hint-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 27;
+    background: rgba(0,0,0,0.3);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hint-modal-card {
+    width: 90%;
+    max-width: 560px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 40px 40px 48px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    position: relative;
+    text-align: center;
+    color: #0F3253;
+  }
+
+  .hint-modal-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .hint-modal-text {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .hint-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #777777;
+  }
+
+  /* ===========================
+      결과 화면 (영상 배경 페이지)
+  ============================ */
+  #quiz-result-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 40;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    overflow: hidden;
+  }
+
+  .result-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #quiz-result-screen .result-inner {
+    position: relative;
+    z-index: 1;
+
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+
+    color: #0F3253;
+    text-shadow: none;
+  }
+
+  #quiz-result-screen .result-inner h2 {
+    font-size: 44px;
+    margin-bottom: 12px;
+  }
+
+  .result-sub {
+    font-size: 24px;
+    margin-bottom: 32px;
+  }
+
+  /* 단어 칩 배경 패널 */
+  .result-words-panel {
+    display: none;
+    max-width: 640px;
+    width: 80%;
+    margin: 0 auto 40px auto;
+    padding: 26px 32px;
+    border-radius: 40px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(6px);
+    box-shadow: none;
+  }
+
+  .result-words-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 16px;
+  }
+
+  .result-word-chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #0F3253;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .result-btn-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 인트로 -->
+<div id="intro-screen">
+  <div class="intro-wrap">
+    <img src="title.png" class="title-img" alt="title">
+    <p class="subtitle">소멸 위기에 처한 제주의 말을 경험해보세요.</p>
+    <button class="start-btn" onclick="goToMain()">시작하기</button>
+  </div>
+</div>
+
+<!-- 메인 -->
+<div id="main-screen">
+
+  <h1 class="main-title fade-section">소멸 위기에 처한 제주의 사투리</h1>
+
+  <div class="nav-bar fade-section">
+    <div class="nav-item active">제주어 소개</div>
+    <div class="nav-item">제주의 멸종위기 이유</div>
+    <div class="nav-item">제주시의 노력</div>
+  </div>
+
+  <div class="content-section">
+
+    <div class="intro-img-wrap fade-section" id="section-intro">
+      <img src="Intro.png" class="intro-img" alt="intro">
+      <img src="language.png" class="language-img" alt="language">
+    </div>
+
+    <div class="bubble-wrap fade-section">
+      <img src="bubble.png" class="bubble-img" alt="bubble">
+      <p class="bubble-text">
+        그러나, 제주어는 이제<br>
+        고령층만 사용하는 언어가 되어<br>
+        서서히 기억 속으로 사라지고 있습니다.
+      </p>
+    </div>
+
+    <img src="problem.png" class="fade-section" id="section-problem" alt="problem">
+
+    <p class="effort-text fade-section">
+      소멸을 늦추기 위해, 제주도는 제주어 보존을<br>
+      위한 다양한 노력을 하고 있습니다.
+    </p>
+
+    <div class="effort-column fade-section" id="section-effort">
+      <img src="effort1.png" alt="노력 1">
+      <img src="effort2.png" alt="노력 2">
+      <a href="https://jejudic.kr/" target="_blank">
+        <img src="effort3.png" alt="노력 3" style="cursor:pointer;">
+      </a>
+    </div>
+
+  </div>
+
+  <div class="experience-section fade-section">
+    <p class="exp-text">
+      소멸 직전에 놓인 제주어를 지키기 위해서는<br>
+      우리의 실질적인 관심이 더욱 필요합니다.
+    </p>
+    <p class="exp-subtext">제주어, 한 번 경험해보실래요?</p>
+
+    <button class="exp-btn" onclick="showExperience()">제주어 경험하러 가기</button>
+  </div>
+
+</div>
+
+<!-- Flow 2 화면 -->
+<div id="experience-screen">
+  <div class="experience-inner">
+    <h2 class="exp2-title">
+      듣기, 말하기, 쓰기 중<br>
+      제주어 체험 활동을 선택하세요
+    </h2>
+
+    <div class="circle-row">
+      <div class="circle-box">
+        <img src="circle1.png" class="exp-circle" alt="제주어 관련 영상">
+        <p class="circle-desc">제주어를 재밌게 알려주는<br>영상 콘텐츠 소개</p>
+      </div>
+
+      <div class="circle-box">
+        <img src="circle2.png" id="circle-quiz" class="exp-circle" alt="제주어 뜻 퀴즈">
+        <p class="circle-desc">제주어가 무슨 뜻을<br>가지고 있는지 맞히는 퀴즈</p>
+      </div>
+
+      <div class="circle-box">
+        <img src="circle3.png" class="exp-circle" alt="제주어 발음 게임">
+        <p class="circle-desc">제한 시간 내 제주어를<br>많이 발음해보는 게임</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 제주어 뜻 퀴즈 안내 페이지 -->
+<div id="quiz-screen">
+  <div class="quiz-inner">
+    <h2 class="quiz-title">제주어 뜻 퀴즈</h2>
+    <p class="quiz-subtitle">플레이 전, 아래의 이용방법을 참고해주세요.</p>
+
+    <img src="Box1.png" class="quiz-box-img" alt="퀴즈 이용방법 1">
+    <img src="Box2.png" class="quiz-box-img" alt="퀴즈 이용방법 2">
+    <img src="Box3.png" class="quiz-box-img" alt="퀴즈 이용방법 3">
+
+    <div class="quiz-back-wrap">
+      <button class="btn-outline" onclick="backToExperience()">되돌아가기</button>
+      <button class="start-btn" onclick="goToQuizPlay()">시작하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 제주어 뜻 퀴즈 실제 플레이 페이지 -->
+<div id="quiz-play-screen">
+  <div class="play-inner">
+
+    <!-- 상단 상태바 -->
+    <div class="status-bar">
+      <div class="status-pill" id="hint-status">남은 힌트 | 5/5</div>
+      <div class="status-pill" id="question-status">남은 문제 | 10/10</div>
+    </div>
+
+    <!-- 중앙 단어 + 힌트 버튼 -->
+    <div class="word-area">
+      <div class="jeju-word" id="jeju-word">잠녀</div>
+      <button class="hint-btn" onclick="openHintModal()">힌트 보기</button>
+      <div class="correct-answer-text" id="correct-answer-text"></div>
+    </div>
+
+    <!-- 인풋 + 버튼 -->
+    <div class="answer-area">
+      <div class="answer-box">
+        <input
+          type="text"
+          class="answer-input"
+          placeholder="여기에 뜻을 입력해주세요"
+          id="answer-input"
+        >
+        <button class="answer-submit" id="answer-submit">입력 완료</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 힌트 모달 -->
+<div id="hint-modal">
+  <div class="hint-modal-card">
+    <button class="hint-modal-close" onclick="closeHintModal()">×</button>
+    <div class="hint-modal-title">힌트</div>
+    <div class="hint-modal-text" id="hint-text"></div>
+  </div>
+</div>
+
+<!-- 결과 화면 (영상 배경) -->
+<div id="quiz-result-screen">
+  <video
+    class="result-video"
+    autoplay
+    muted
+    loop
+    playsinline
+  >
+    <source src="https://cdn.midjourney.com/video/187e02b4-9788-476c-a974-05cf46565e42/0.mp4" type="video/mp4">
+  </video>
+
+  <div class="result-inner">
+    <h2 id="result-title">제주어 0개 획득!</h2>
+    <p class="result-sub">제주어 살리기에 동참했어요</p>
+
+    <!-- 단어 칩 + 배경 패널 -->
+    <div class="result-words-panel" id="result-words-panel">
+      <div class="result-words-cloud" id="result-words-cloud"></div>
+    </div>
+
+    <div class="result-btn-wrap">
+      <button class="btn-outline" onclick="showMyWrongAnswers()">나의 오답 보기</button>
+      <button class="start-btn" onclick="goToMainFromResult()">처음으로</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===========================
+   상수 & 상태
+=========================== */
+const TOTAL_QUESTIONS = 10;
+const MAX_HINTS = 5;
+
+const QUIZ_POOL = [
+  { word: "정주기",     answer: "천천히",        hint: "서두르지 말고 하라는 말" },
+  { word: "멩질허다",   answer: "멍 때리다",        hint: "아무 생각 없이 있는 상태" },
+  { word: "혼저옵서예", answer: "어서 오세요",      hint: "가게나 집에서 손님 맞을 때 쓰는 환영 인사" },
+  { word: "갑서",       answer: "가세요",           hint: "누군가를 보내줄 때 쓰는 표현" },
+  { word: "먹저",       answer: "드세요",           hint: "음식을 권할 때 쓰는 표현" },
+  { word: "오라방",     answer: "오빠",             hint: "여자가 남자 형제·연인을 부를 때" },
+  { word: "누이",       answer: "누나",             hint: "남자가 누나를 부를 때 쓰는 제주어" },
+  { word: "하영",       answer: "많이",             hint: "양이 많다는 표현" },
+  { word: "모다",       answer: "다",               hint: "전체를 의미" },
+  { word: "고냉",       answer: "그냥",             hint: "별다른 이유 없이를 의미하는 말" },
+  { word: "고라",       answer: "봐라",             hint: "상대에게 보라고 말할 때" },
+  { word: "우영물",     answer: "정원 물",          hint: "뜰에 있는 작은 우물" },
+  { word: "가시나",     answer: "여자아이",        hint: "어린 여자아이를 부르는 말" },
+  { word: "아즈방",     answer: "아저씨",          hint: "성인 남성을 부르는 표현" },
+  { word: "도체비",     answer: "도망치다",        hint: "빨리 달아나 피하는 것" },
+  { word: "거친여",     answer: "바위가 많은 바다",  hint: "바위가 많아 위험한 바다 지형" },
+  { word: "가살",       answer: "곱슬머리",        hint: "머리결이 곱슬한 상태" },
+  { word: "몽생이",     answer: "고양이",          hint: "고양이를 부르는 제주식 표현" },
+  { word: "도새기",     answer: "돼지",            hint: "돼지고기나 돼지를 뜻함" },
+  { word: "반갑수다",   answer: "반갑습니다",      hint: "만날 때 기분 좋게 인사하는 말" },
+  { word: "안녕하우꽈", answer: "안녕하세요",      hint: "처음 인사할 때 쓰는 표현" },
+  { word: "하영 고맙수다", answer: "정말 고마워요", hint: "감사의 마음을 전할 때" }
+];
+
+let quizSet = [];
+let currentIndex = 0;
+let isFeedbackPhase = false;
+let remainingHints = MAX_HINTS;
+let remainingQuestions = TOTAL_QUESTIONS;
+
+let collectedCount = 0;
+// [{word, userAnswer, correctAnswer}]
+let wrongAnswers = [];
+let correctWords = [];
+
+function normalize(str) {
+  return (str || "").replace(/\s+/g, "").trim();
+}
+
+function updateStatusBar() {
+  const hintStatusEl = document.getElementById("hint-status");
+  const questionStatusEl = document.getElementById("question-status");
+  if (hintStatusEl) {
+    hintStatusEl.textContent = `남은 힌트 | ${remainingHints}/${MAX_HINTS}`;
+  }
+  if (questionStatusEl) {
+    questionStatusEl.textContent = `남은 문제 | ${remainingQuestions}/${TOTAL_QUESTIONS}`;
+  }
+}
+
+function createRandomQuizSet() {
+  const arr = [...QUIZ_POOL];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr.slice(0, TOTAL_QUESTIONS);
+}
+
+function loadCurrentQuiz() {
+  const jejuEl        = document.getElementById("jeju-word");
+  const inputEl       = document.getElementById("answer-input");
+  const correctTextEl = document.getElementById("correct-answer-text");
+  const hintBtn       = document.querySelector(".hint-btn");
+
+  if (!quizSet.length || !jejuEl || !inputEl) return;
+
+  const currentQuiz = quizSet[currentIndex];
+
+  jejuEl.textContent = currentQuiz.word;
+  if (correctTextEl) correctTextEl.textContent = "";
+  inputEl.value = "";
+  inputEl.readOnly = false;
+  if (hintBtn) hintBtn.style.visibility = "visible";
+
+  const submitBtn = document.getElementById("answer-submit");
+  if (submitBtn) submitBtn.textContent = "입력 완료";
+}
+
+/* 인트로 → 메인 */
+function goToMain() {
+  const intro = document.getElementById("intro-screen");
+  const main  = document.getElementById("main-screen");
+
+  intro.style.opacity = 0;
+  setTimeout(() => {
+    intro.style.display = "none";
+    main.style.display = "block";
+    setTimeout(() => {
+      main.style.opacity = 1;
+      initScrollAnimations();
+    }, 50);
+  }, 800);
+}
+
+/* 결과 → 동그라미 페이지 */
+function goToMainFromResult() {
+  const result = document.getElementById("quiz-result-screen");
+  const exp    = document.getElementById("experience-screen");
+
+  result.style.opacity = 0;
+  setTimeout(() => {
+    result.style.display = "none";
+  }, 400);
+
+  exp.style.display = "block";
+  setTimeout(() => {
+    exp.style.opacity = 1;
+  }, 20);
+}
+
+/* 스크롤 애니메이션 */
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll(".fade-section")
+    .forEach(el => observer.observe(el));
+}
+
+/* 경험하기 */
+function showExperience() {
+  const exp = document.getElementById("experience-screen");
+  exp.style.display = "block";
+  setTimeout(() => { exp.style.opacity = 1; }, 20);
+}
+
+/* 퀴즈 안내 */
+function showQuiz() {
+  const exp  = document.getElementById("experience-screen");
+  const quiz = document.getElementById("quiz-screen");
+
+  exp.style.opacity = 0;
+  setTimeout(() => { exp.style.display = "none"; }, 400);
+
+  quiz.style.display = "block";
+  setTimeout(() => { quiz.style.opacity = 1; }, 20);
+}
+
+/* 되돌아가기 */
+function backToExperience() {
+  const exp  = document.getElementById("experience-screen");
+  const quiz = document.getElementById("quiz-screen");
+
+  quiz.style.opacity = 0;
+  setTimeout(() => { quiz.style.display = "none"; }, 400);
+
+  exp.style.display = "block";
+  setTimeout(() => { exp.style.opacity = 1; }, 20);
+}
+
+/* 힌트 모달 */
+function openHintModal() {
+  const modal   = document.getElementById("hint-modal");
+  const hintTxt = document.getElementById("hint-text");
+
+  if (!quizSet.length) return;
+  if (remainingHints <= 0 || isFeedbackPhase) return;
+
+  const currentQuiz = quizSet[currentIndex];
+
+  remainingHints = Math.max(0, remainingHints - 1);
+  updateStatusBar();
+
+  hintTxt.textContent = currentQuiz.hint;
+  modal.style.display = "flex";
+}
+
+function closeHintModal() {
+  document.getElementById("hint-modal").style.display = "none";
+}
+
+/* 정답 체크 */
+function handleAnswerSubmit() {
+  const submitBtn     = document.getElementById("answer-submit");
+  const jejuEl        = document.getElementById("jeju-word");
+  const inputEl       = document.getElementById("answer-input");
+  const correctTextEl = document.getElementById("correct-answer-text");
+  const hintBtn       = document.querySelector(".hint-btn");
+
+  if (!jejuEl || !inputEl || !quizSet.length) return;
+
+  const currentQuiz = quizSet[currentIndex];
+
+  if (!isFeedbackPhase) {
+    const userAnswer = inputEl.value.trim();
+    if (!userAnswer) return;
+
+    if (normalize(userAnswer) === normalize(currentQuiz.answer)) {
+      jejuEl.innerHTML = `<img src="Correct.png" class="result-img" alt="정답">`;
+      collectedCount++;
+
+      if (!correctWords.includes(currentQuiz.word)) {
+        correctWords.push(currentQuiz.word);
+      }
+
+      if (correctTextEl) correctTextEl.textContent = "";
+    } else {
+      jejuEl.innerHTML = `<img src="False.png" class="result-img" alt="오답">`;
+      wrongAnswers.push({
+        word: currentQuiz.word,
+        userAnswer: userAnswer,
+        correctAnswer: currentQuiz.answer
+      });
+      if (correctTextEl) {
+        correctTextEl.textContent = `정답: ${currentQuiz.answer}`;
+      }
+    }
+
+    if (hintBtn) hintBtn.style.visibility = "hidden";
+    inputEl.readOnly = true;
+
+    submitBtn.textContent = "다음으로 넘어가기";
+    isFeedbackPhase = true;
+    remainingQuestions = Math.max(0, remainingQuestions - 1);
+    updateStatusBar();
+
+  } else {
+    if (remainingQuestions <= 0 || currentIndex >= quizSet.length - 1) {
+      showResultPage();
+      return;
+    }
+
+    currentIndex++;
+    isFeedbackPhase = false;
+    loadCurrentQuiz();
+  }
+}
+
+/* 결과 화면 단어 칩 렌더링 */
+function renderResultWords() {
+  const panel = document.getElementById("result-words-panel");
+  const cloud = document.getElementById("result-words-cloud");
+  if (!panel || !cloud) return;
+
+  cloud.innerHTML = "";
+
+  if (!correctWords.length) {
+    panel.style.display = "none";
+    return;
+  }
+
+  panel.style.display = "block";
+  correctWords.forEach(word => {
+    const chip = document.createElement("div");
+    chip.className = "result-word-chip";
+    chip.textContent = word;
+    cloud.appendChild(chip);
+  });
+}
+
+/* 결과 화면 띄우기 */
+function showResultPage() {
+  const quizPlay = document.getElementById("quiz-play-screen");
+  const result   = document.getElementById("quiz-result-screen");
+
+  quizPlay.style.opacity = 0;
+  setTimeout(() => { quizPlay.style.display = "none"; }, 400);
+
+  document.getElementById("result-title").textContent =
+    `제주어 ${collectedCount}개 획득!`;
+
+  renderResultWords();
+
+  result.style.display = "block";
+  setTimeout(() => { result.style.opacity = 1; }, 20);
+}
+
+/* 오답 보기 */
+function showMyWrongAnswers() {
+  if (!wrongAnswers.length) {
+    alert("틀린 답이 없어요!");
+    return;
+  }
+
+  const lines = wrongAnswers.map(item => {
+    const user = item.userAnswer || "(입력 없음)";
+    return `${item.word} - ${user} (정답: ${item.correctAnswer})`;
+  });
+
+  alert("나의 오답:\n" + lines.join("\n"));
+}
+
+/* 퀴즈 시작 */
+function goToQuizPlay() {
+  const quizInfo = document.getElementById("quiz-screen");
+  const quizPlay = document.getElementById("quiz-play-screen");
+
+  quizInfo.style.opacity = 0;
+  setTimeout(() => { quizInfo.style.display = "none"; }, 400);
+
+  quizPlay.style.display = "block";
+  setTimeout(() => {
+    quizPlay.style.opacity = 1;
+
+    quizSet            = createRandomQuizSet();
+    currentIndex       = 0;
+    isFeedbackPhase    = false;
+    remainingHints     = MAX_HINTS;
+    remainingQuestions = TOTAL_QUESTIONS;
+    collectedCount     = 0;
+    wrongAnswers       = [];
+    correctWords       = [];
+
+    updateStatusBar();
+    loadCurrentQuiz();
+  }, 20);
+}
+
+/* 공통 DOM 설정 */
+document.addEventListener("DOMContentLoaded", () => {
+  const navItems       = document.querySelectorAll(".nav-item");
+  const sectionIntro   = document.getElementById("section-intro");
+  const sectionProblem = document.getElementById("section-problem");
+  const sectionEffort  = document.getElementById("section-effort");
+
+  navItems.forEach(item => {
+    item.addEventListener("click", () => {
+      navItems.forEach(n => n.classList.remove("active"));
+      item.classList.add("active");
+
+      const text = item.innerText.trim();
+
+      if (text === "제주어 소개") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (text === "제주의 멸종위기 이유") {
+        sectionProblem.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (text === "제주시의 노력") {
+        sectionEffort.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  });
+
+  const lang = document.querySelector(".language-img");
+  if (lang) {
+    const original = "language.png";
+    const hoverImg = "language2.png";
+
+    lang.addEventListener("mouseenter", () => {
+      lang.classList.add("hovering");
+      setTimeout(() => { lang.src = hoverImg; }, 120);
+    });
+
+    lang.addEventListener("mouseleave", () => {
+      lang.classList.remove("hovering");
+      setTimeout(() => { lang.src = original; }, 120);
+    });
+  }
+
+  const circleQuiz = document.getElementById("circle-quiz");
+  if (circleQuiz) circleQuiz.addEventListener("click", showQuiz);
+
+  const answerBtn = document.getElementById("answer-submit");
+  if (answerBtn) answerBtn.addEventListener("click", handleAnswerSubmit);
+
+  updateStatusBar();
+});
+</script>
+
+</body>
+</html>
